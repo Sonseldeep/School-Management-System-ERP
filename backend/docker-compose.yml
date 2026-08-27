@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: schoolerp-postgres
+    environment:
+      POSTGRES_DB: schoolerp
+      POSTGRES_USER: schoolerp
+      POSTGRES_PASSWORD: schoolerp_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - schoolerp-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schoolerp -d schoolerp"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: SchoolERP.Api/Dockerfile
+    container_name: schoolerp-api
+    ports:
+      - "5000:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  schoolerp-postgres-data:

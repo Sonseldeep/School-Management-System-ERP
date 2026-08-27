@@ -1,0 +1,6 @@
+namespace SchoolERP.Domain.Common;
+
+public abstract class BaseEntity
+{
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+}

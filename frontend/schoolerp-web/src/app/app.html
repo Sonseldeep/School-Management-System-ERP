@@ -1,0 +1,21 @@
+<mat-card class="foundation-card">
+  <mat-card-header>
+    <mat-card-title>{{ title() }}</mat-card-title>
+    <mat-card-subtitle>Phase 1 — Solution Structure &amp; Foundational Architecture</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    @switch (apiStatus()) {
+      @case ('checking') {
+        <p><mat-icon>hourglass_empty</mat-icon> Checking API connection...</p>
+      }
+      @case ('connected') {
+        <p><mat-icon color="primary">check_circle</mat-icon> API reachable at /health — CORS and HttpClient wiring confirmed.</p>
+      }
+      @case ('unreachable') {
+        <p><mat-icon color="warn">error</mat-icon> API unreachable. Is SchoolERP.Api running on the configured apiBaseUrl?</p>
+      }
+    }
+  </mat-card-content>
+</mat-card>
+
+<router-outlet />

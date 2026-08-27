@@ -1,0 +1,14 @@
+# .NET
+bin/
+obj/
+*.user
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# IDE
+.vs/
+.vscode/*
+!.vscode/extensions.json

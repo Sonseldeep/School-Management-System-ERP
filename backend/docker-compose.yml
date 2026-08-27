@@ -19,7 +19,7 @@ services:
   api:
     build:
       context: .
-      dockerfile: SchoolERP.Api/Dockerfile
+      dockerfile: src/SchoolERP.Api/Dockerfile
     container_name: schoolerp-api
     ports:
       - "5000:8080"
